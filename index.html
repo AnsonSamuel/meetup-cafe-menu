@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f15a24">
+<title>Meet Up Cafe — Order Fresh</title>
+<style>
+:root{--orange:#f15a24;--orange-dark:#d94713;--ink:#24211f;--muted:#77716c;--cream:#fff8f2;--line:#f0e7df;--green:#247a4b;--shadow:0 12px 35px rgba(64,37,20,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:140px}body{margin:0;background:#fff;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:0 22px}
+header{height:78px;background:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}.top{height:100%;display:flex;align-items:center;gap:22px}.brand{display:flex;align-items:center;min-width:170px}.brand img{width:128px;height:66px;object-fit:contain;object-position:left center}.tagline{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;border-left:1px solid var(--line);padding-left:18px}.search{margin-left:auto;position:relative;width:min(340px,42vw)}.search input{width:100%;border:1px solid var(--line);border-radius:999px;padding:12px 16px 12px 42px;background:#fffaf6;outline:none}.search input:focus{border-color:var(--orange);box-shadow:0 0 0 3px #f15a241c}.search span{position:absolute;left:15px;top:10px;color:#887d75;font-size:18px}.hero{padding:26px 0 14px}.hero-card{min-height:275px;border-radius:25px;overflow:hidden;position:relative;background:linear-gradient(100deg,#251710 0%,#4a281a 44%,#9b4b23 100%);display:flex;align-items:center;color:white;box-shadow:var(--shadow)}.hero-copy{padding:38px 42px;max-width:58%;position:relative;z-index:2}.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#ffffff20;border:1px solid #ffffff35;border-radius:99px;padding:7px 12px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.hero h1{font-family:Georgia,serif;font-size:clamp(34px,5vw,58px);line-height:1.02;margin:16px 0 12px;letter-spacing:-.04em}.hero p{color:#f6e6db;margin:0 0 22px;font-size:15px;line-height:1.55}.cta{border:0;background:var(--orange);color:#fff;font-weight:800;border-radius:999px;padding:13px 20px;box-shadow:0 8px 20px #f15a2440}.cta:hover{background:var(--orange-dark)}.hero-photo{position:absolute;right:0;top:0;width:52%;height:100%;background:linear-gradient(90deg,#3c2115 0%,transparent 35%),url('assets/veg-burger.jpg') center 48%/cover;mask-image:linear-gradient(90deg,transparent 0%,#000 23%)}.hero-sticker{position:absolute;right:28px;top:22px;background:#fff;color:var(--orange-dark);font-weight:950;border-radius:50%;width:84px;height:84px;display:grid;place-content:center;text-align:center;line-height:1.02;transform:rotate(9deg);box-shadow:0 8px 20px #0003}.hero-sticker b{font-size:23px}.hero-sticker small{font-size:10px;letter-spacing:.08em}
+.section{padding:22px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:16px}.section-head h2{font-family:Georgia,serif;font-size:27px;margin:0;letter-spacing:-.02em}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.text-link{border:0;background:none;color:var(--orange-dark);font-weight:800}.categories{display:block;overflow:hidden;padding:4px 2px 14px;position:relative;mask-image:linear-gradient(90deg,transparent 0,#000 2%,#000 98%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 2%,#000 98%,transparent 100%)}
+.category-track{display:flex;width:max-content;animation:categoryTrain 34s linear infinite;will-change:transform}
+.category-set{display:flex;flex:0 0 auto;gap:18px;padding-right:18px}
+.categories:hover .category-track,.categories:focus-within .category-track{animation-play-state:paused}
+@keyframes categoryTrain{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:600px){.category-track{animation-duration:27s}.category-set{gap:14px;padding-right:14px}}
+@media(prefers-reduced-motion:reduce){.category-track{animation:none;transform:none}.categories{overflow-x:auto;mask-image:none;-webkit-mask-image:none}.category-set[aria-hidden="true"]{display:none}}.cat{border:0;background:transparent;min-width:88px;display:flex;align-items:center;flex-direction:column;gap:8px;color:#514942;font-weight:750;font-size:12px}.cat-photo{width:72px;height:72px;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 0 0 1px var(--line),0 5px 14px #39200f12;transition:.2s}.cat-photo img{width:100%;height:100%;object-fit:cover}.cat.active .cat-photo,.cat:hover .cat-photo{box-shadow:0 0 0 2px var(--orange),0 6px 18px #f15a2430;transform:translateY(-2px)}.cat.active{color:var(--orange-dark)}
+.offer-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.offer{border-radius:20px;padding:23px 25px;min-height:155px;position:relative;overflow:hidden;display:flex;align-items:center;color:white}.offer.orange{background:linear-gradient(115deg,#f15a24,#b9340d)}.offer.dark{background:linear-gradient(115deg,#352018,#70402a)}.offer h3{font:700 25px Georgia,serif;margin:0 0 7px}.offer p{font-size:13px;margin:0 0 13px;color:#fff0e7}.offer .pill{display:inline-block;border:1px solid #ffffff80;border-radius:99px;padding:7px 11px;font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}.offer img{position:absolute;right:-3px;bottom:-25px;width:42%;height:125%;object-fit:cover;mix-blend-mode:screen;opacity:.78;mask-image:linear-gradient(90deg,transparent,#000 32%)}.offer.dark img{width:45%;mix-blend-mode:normal;opacity:.9;mask-image:linear-gradient(90deg,transparent,#000 28%)}.offer-copy{position:relative;z-index:1;max-width:65%}
+.combo-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.combo{border:1px solid var(--line);border-radius:17px;padding:14px;display:flex;gap:12px;align-items:center;background:#fff;box-shadow:0 4px 18px #2b170c08}.combo img{width:84px;height:84px;object-fit:cover;border-radius:13px}.combo h3{font-size:14px;margin:0 0 4px}.combo p{font-size:11px;color:var(--muted);margin:0 0 7px;line-height:1.4}.combo strong{color:var(--orange-dark);font-size:14px}
+.menu-section{padding:24px 0 50px}
+.menu-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.menu-title h2{font:700 30px Georgia,serif;margin:0}
+.menu-title span{font-size:12px;color:var(--muted)}
+.menu-layout{display:grid;grid-template-columns:190px 1fr;gap:26px}
+.menu-sticky{min-width:0}
+.side-nav{position:sticky;top:100px;align-self:start;border:1px solid var(--line);border-radius:16px;padding:10px;background:#fffaf6;overflow:hidden}
+.nav-track{display:flex;align-items:center;gap:6px;width:max-content;animation:categoryTrain 38s linear infinite}
+.side-nav:hover .nav-track,.side-nav:focus-within .nav-track{animation-play-state:paused}
+.side-nav button{display:block;flex:0 0 auto;text-align:left;padding:11px 14px;border:0;background:transparent;border-radius:999px;color:#5f554d;font-size:13px;font-weight:750;white-space:nowrap;transition:background .25s,color .25s,transform .25s}
+.side-nav button.active,.side-nav button:hover{background:#fff0e7;color:var(--orange-dark);transform:translateY(-1px)}
+@keyframes categoryTrain{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.nav-track{animation:none!important}}.group{margin-bottom:28px;scroll-margin-top:105px}.group h3{font:700 22px Georgia,serif;margin:0 0 14px}.group h3 small{font:500 11px system-ui;color:var(--muted);margin-left:7px}.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.product{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:white;transition:.2s;display:flex;flex-direction:column;min-width:0}.product:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.product-img{height:145px;position:relative;background:#f6eee8}.product-img img{width:100%;height:100%;object-fit:cover;display:block}.veg-dot{position:absolute;top:10px;left:10px;background:#fff;border-radius:6px;padding:4px;box-shadow:0 2px 8px #0002}.veg-dot:after{content:"";display:block;width:9px;height:9px;border-radius:50%;background:#269653}.veg-dot.nonveg:after{background:#d64a38}.product-info{padding:12px;display:flex;flex-direction:column;flex:1}.product h4{font-size:14px;line-height:1.3;margin:0 0 6px}.product .desc{font-size:11px;color:var(--muted);margin:0 0 12px;min-height:15px}.product-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}.price{font-weight:850;font-size:15px}.add{border:1px solid var(--orange);color:var(--orange-dark);background:#fff;border-radius:9px;padding:7px 13px;font-size:12px;font-weight:850;min-width:64px}.add:hover{background:var(--orange);color:white}.qty{display:flex;align-items:center;border:1px solid #f5c1a9;border-radius:9px;overflow:hidden;color:var(--orange-dark);font-weight:800}.qty button{background:#fff;border:0;color:var(--orange-dark);width:26px;height:29px;font-size:17px}.qty span{min-width:22px;text-align:center;font-size:12px}
+.empty{padding:36px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px;grid-column:1/-1}.cartbar{position:fixed;z-index:30;bottom:14px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 28px));background:#231a16;color:#fff;border-radius:16px;padding:12px 15px;display:none;align-items:center;justify-content:space-between;box-shadow:0 12px 35px #0004}.cartbar.show{display:flex}.cartbar small{display:block;color:#d8c8bf;font-size:11px}.cartbar strong{font-size:14px}.cartbar button{background:var(--orange);color:white;border:0;border-radius:10px;padding:11px 17px;font-weight:850}.cart-panel{position:fixed;inset:0;z-index:50;background:#170e0bb0;display:none;justify-content:flex-end}.cart-panel.open{display:flex}.cart-drawer{background:#fff;width:min(440px,100%);height:100%;padding:23px;overflow:auto;box-shadow:-10px 0 40px #0002}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}.drawer-head h2{font:700 25px Georgia,serif;margin:0}.close{border:0;background:#fff0e7;border-radius:50%;width:35px;height:35px;font-size:20px;color:var(--orange-dark)}.cart-line{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);font-size:13px}.cart-line small{display:block;color:var(--muted);margin-top:4px}.cart-total{display:flex;justify-content:space-between;font-weight:900;font-size:18px;padding:20px 0}.checkout{width:100%;background:var(--orange);border:0;color:white;border-radius:12px;padding:14px;font-weight:900}.fine{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}.toast{position:fixed;z-index:60;bottom:90px;left:50%;transform:translateX(-50%);background:#2c211b;color:white;padding:10px 15px;border-radius:99px;font-size:12px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}footer{background:#211914;color:#fff;padding:28px 0;margin-top:10px}footer .foot{display:flex;justify-content:space-between;gap:18px;align-items:center}footer img{width:100px;filter:brightness(0) invert(1)}footer p{font-size:12px;color:#d4c5bc;margin:5px 0}footer small{color:#a99a90}
+@media(max-width:850px){
+ .menu-layout{grid-template-columns:1fr;gap:0}
+ .menu-sticky{position:sticky;top:68px;z-index:18;background:#fff;padding:12px 0 9px;margin:0 0 18px;border-bottom:1px solid var(--line);box-shadow:0 8px 18px rgba(44,25,12,.055)}
+ .menu-title{margin:0 0 12px;padding:0 2px}
+ .menu-title h2{font-size:27px}
+ .side-nav{position:relative;top:auto;display:block;overflow:hidden;padding:5px 0;border:1px solid var(--line);border-radius:15px;background:#fffaf6}
+ .nav-track{animation-duration:34s}
+ .side-nav button{padding:10px 14px;font-size:12px}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .combo-row{grid-template-columns:1fr 1fr}
+ .combo:last-child{display:none}
+}
+@media(max-width:600px){
+ html{scroll-padding-top:164px}
+ .shell{padding:0 15px}
+ header{height:68px}
+ .menu-sticky{top:68px;padding:10px 0 8px;margin-bottom:15px}
+ .menu-title h2{font-size:25px}
+ .menu-title span{font-size:10px}
+ .side-nav{border-radius:13px}
+ .nav-track{animation-duration:29s}
+ .side-nav button{padding:9px 13px;font-size:11px}
+.brand{min-width:0}.brand img{width:104px;height:58px}.tagline{display:none}.search{width:auto;flex:1}.search input{padding:10px 12px 10px 35px;font-size:12px}.search span{left:12px;top:8px}.hero{padding-top:14px}.hero-card{min-height:255px;border-radius:19px}.hero-copy{padding:24px 20px;max-width:72%}.hero h1{font-size:36px}.hero p{font-size:12px;max-width:220px}.hero-photo{width:58%;opacity:.72}.hero-sticker{width:67px;height:67px;right:12px;top:12px}.hero-sticker b{font-size:18px}.section{padding:16px 0}.section-head h2{font-size:23px}.offer-grid{grid-template-columns:1fr}.offer{min-height:140px;padding:20px}.offer h3{font-size:23px}.offer img{width:38%}.combo-row{grid-template-columns:1fr}.combo:last-child{display:flex}.combo img{width:75px;height:75px}.menu-title h2{font-size:26px}.menu-title span{font-size:10px}.products{gap:10px}.product-img{height:120px}.product-info{padding:10px}.product h4{font-size:12px}.price{font-size:14px}.add{padding:6px 10px;min-width:57px}.group h3{font-size:20px}footer .foot{align-items:flex-start;flex-direction:column}}
+@keyframes tabIn{from{transform:scaleX(.35);opacity:0}to{transform:scaleX(1);opacity:1}}
+@keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes softPop{0%{transform:scale(.96);opacity:.5}100%{transform:scale(1);opacity:1}}
+.categories .cat{animation:riseIn .5s both}
+.categories .cat:nth-child(2){animation-delay:.04s}.categories .cat:nth-child(3){animation-delay:.08s}.categories .cat:nth-child(4){animation-delay:.12s}.categories .cat:nth-child(5){animation-delay:.16s}
+.offer{animation:riseIn .65s both}.offer:nth-child(2){animation-delay:.1s}
+.product{animation:riseIn .42s both;animation-timing-function:cubic-bezier(.2,.75,.25,1)}
+.combo{transition:transform .25s,box-shadow .25s}.combo:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.cat-photo{transition:transform .25s,box-shadow .25s}
+.side-nav button:active{transform:scale(.96)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(max-width:370px){.products{grid-template-columns:1fr}.product{display:grid;grid-template-columns:112px 1fr}.product-img{height:100%;min-height:130px}.product-info{padding:10px}}
+</style>
+</head>
+<body>
+<header><div class="shell top">
+  <a class="brand" href="#" aria-label="Meet Up Cafe home"><img src="assets/meetup-logo.png" alt="Meet Up Cafe"></a>
+  <div class="tagline">Good food · Great moments</div>
+  <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search menu..." aria-label="Search menu"></label>
+</div></header>
+<main class="shell">
+<section class="hero">
+ <div class="hero-card"><div class="hero-copy">
+  <span class="eyebrow">✦ Freshly made, just for you</span>
+  <h1>Good food.<br>Better meetups.</h1>
+  <p>Your café favourites, refreshing sips and feel-good bites — all in one place.</p>
+  <button class="cta" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Explore the menu&nbsp; →</button>
+ </div><div class="hero-photo"></div><div class="hero-sticker"><b>BUY 1<br>GET 1</b><small>FREE*</small></div></div>
+</section>
+<section class="section" id="category-section">
+ <div class="section-head"><div><h2>What are you craving?</h2><p>Tap a category to jump straight to the good stuff.</p></div></div>
+ <div class="categories" id="categories"></div>
+</section>
+<section class="section">
+ <div class="section-head"><div><h2>Offers worth sharing</h2><p>A little extra happiness with your favourites.</p></div></div>
+ <div class="offer-grid">
+  <article class="offer orange"><div class="offer-copy"><span class="pill">Limited-time treat</span><h3>Buy 1, Get 1 Free!</h3><p>On fruit juices & fruit milk shakes.</p><span class="pill">Double the refreshment</span></div><img src="assets/fruit-juice.jpg" alt="Fresh fruit juice"></article>
+  <article class="offer dark"><div class="offer-copy"><span class="pill">Made for sharing</span><h3>Build your combo</h3><p>Pair a burger, a side and a refreshing drink.</p><button class="pill" style="background:transparent;color:white" onclick="document.getElementById('combos').scrollIntoView({behavior:'smooth'})">See combo picks ↓</button></div><img src="assets/veg-burger.jpg" alt="Cafe burger"></article>
+ </div>
+ <p class="fine">*Buy 1 Get 1 Free is shown on the supplied menu banner for Fruit Juice and Fruits Milk Shake categories. Please confirm eligible flavours and terms with the café.</p>
+</section>
+<section class="section" id="combos">
+ <div class="section-head"><div><h2>Combo picks</h2><p>Easy pairings customers can add together.</p></div></div>
+ <div class="combo-row" id="combo-row"></div>
+ <p class="fine">Combo totals are calculated from the individual menu prices supplied; these are suggested pairings, not additional discounted prices.</p>
+</section>
+<section class="menu-section" id="menu">
+ <div class="menu-sticky">
+  <div class="menu-title"><h2>Explore the menu</h2><span id="result-count"></span></div>
+  <nav class="side-nav" id="side-nav" aria-label="Menu categories"></nav>
+ </div>
+ <div id="menu-content"></div>
+</section>
+</main>
+<footer><div class="shell foot"><div><img src="assets/meetup-logo.png" alt="Meet Up Cafe"><p>Good food · Great moments</p></div><small>Scan. Choose. Enjoy. &nbsp;|&nbsp; Menu prices in ₹</small></div></footer>
+<div class="cartbar" id="cartbar"><div><small id="cart-count">0 items</small><strong id="cart-sum">₹0</strong></div><button onclick="openCart()">View cart&nbsp; →</button></div>
+<div class="cart-panel" id="cart-panel" onclick="if(event.target===this)closeCart()"><div class="cart-drawer"><div class="drawer-head"><h2>Your order</h2><button class="close" onclick="closeCart()" aria-label="Close cart">×</button></div><div id="cart-lines"></div><div class="cart-total"><span>Total</span><span id="drawer-total">₹0</span></div><button class="checkout" onclick="checkout()">Continue</button><p class="fine">Demo ordering experience. Connect your preferred POS, WhatsApp or payment provider before publishing for live orders.</p></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const menu = [
+ {id:"shakes",name:"Ice Cream Shakes",items:[
+ ["Chocolate",95,"chocolate-shake"],["Strawberry",95,"strawberry-shake"],["Black Current",95,"strawberry-shake"],["Vanilla",80,"chocolate-shake"],["Pista",95,"strawberry-shake"],["Butter Scotch",95,"chocolate-shake"],["Mango",95,"fruit-juice"]]},
+ {id:"special-shakes",name:"Pro Special Shakes",items:[
+ ["Orea Milk Shake",95,"chocolate-shake"],["Kitkat Milk Shake",95,"chocolate-shake"],["Snicker Milk Shake",95,"chocolate-shake"],["Lotus Biscoff",159,"chocolate-shake"],["Nuttela",159,"chocolate-shake"]]},
+ {id:"popular-drinks",name:"Popular Drinks",items:[
+ ["Rose Milk",40,"falooda"],["Badam Milk",40,"falooda"],["Pista Milk",50,"falooda"],["Cold Coffee",70,"chocolate-shake"],["Cold Boost",60,"chocolate-shake"],["Cold Horlicks",60,"chocolate-shake"]]},
+ {id:"avil-milk",name:"Kereda Farou Avil Milk",items:[
+ ["Avil Milk",60,"falooda"],["Dry Furit Avil Milk",159,"falooda"],["Furit Mix Avil Milk",90,"falooda"]]},
+ {id:"fruit-juice",name:"Fruit Juice",offer:"Buy 1 Get 1 Free",items:[
+ ["Pomegranate",95,"fruit-juice"],["Muskmelon",80,"fruit-juice"],["Mussambi",70,"fruit-juice"],["Orange",70,"fruit-juice"],["Pineapple",60,"fruit-juice"],["Mango",90,"fruit-juice"],["Grape",60,"fruit-juice"],["Watermelon",60,"fruit-juice"],["Pappaya",70,"fruit-juice"]]},
+ {id:"fruit-milkshake",name:"Fruits Milk Shake",offer:"Buy 1 Get 1 Free",items:[
+ ["Apple",90,"strawberry-shake"],["Pomegranate",99,"fruit-juice"],["Banana",60,"strawberry-shake"],["Mango",90,"fruit-juice"],["Muskmelon",90,"fruit-juice"],["Chikku",80,"strawberry-shake"],["Pappaya",80,"fruit-juice"],["Dragon",110,"strawberry-shake"],["Strawberry",90,"strawberry-shake"]]},
+ {id:"lime",name:"Lime Items",items:[
+ ["Lime Juice",25,"fruit-juice"],["Mint Lime",35,"fruit-juice"],["Pineapple Lime",40,"fruit-juice"],["Grape Lime",40,"fruit-juice"],["Lime Soda",30,"fruit-juice"],["Chilli Lime Soda",40,"fruit-juice"],["Pineapple Soda",50,"fruit-juice"]]},
+ {id:"mojito",name:"Mojito",items:[
+ ["Blue Curacao",70,"fruit-juice"],["Watermelon",80,"fruit-juice"],["Green Apple",80,"fruit-juice"],["Coconut",90,"fruit-juice"]]},
+ {id:"sandwich",name:"Sandwiches",items:[
+ ["Bombay Veg Sandwich",69,"sandwich"],["Tandoori Paneer Sandwich",50,"sandwich"],["Spicy Garlic Paneer Sandwich",80,"sandwich"],["Corn Sandwich",60,"sandwich"],["Paneer Corn Delight",89,"sandwich"],["Creamy Veg Sandwich",59,"sandwich"],["Chocolate Sandwich",89,"chocolate-shake"],["Fruit Sandwich",60,"sandwich"],["Tropical Pineapple",60,"sandwich"],["Classic Egg Sandwich",69,"sandwich","nonveg"],["Spicy Chicken Delight",79,"chicken-burger","nonveg"],["Crispy Chicken Sandwich",129,"chicken-burger","nonveg"],["Peri Peri Chicken Sandwich",79,"chicken-burger","nonveg"],["Tandoor Chicken Sandwich",79,"chicken-burger","nonveg"]]},
+ {id:"falooda",name:"Falooda",items:[
+ ["Mini Rose Falooda",69,"falooda"],["Bombay Rose Falooda",109,"falooda"],["Royal Mango Falooda",149,"falooda"],["Arabian Special Falooda",149,"falooda"],["Spanish Delight Falooda",179,"falooda"],["Royal Dry Fruit Falooda",199,"falooda"],["Royal Ice Cream Falooda",190,"falooda"]]},
+ {id:"waffles",name:"Waffle Ice Cream Sandwich",items:[
+ ["Chocolate",129,"waffle"],["Strawberry",129,"waffle"],["Black Currant",129,"waffle"],["Vanilla",119,"waffle"],["Pista",119,"waffle"],["Butter Scotch",129,"waffle"],["Mango",129,"waffle"]]},
+ {id:"chocolate-waffles",name:"Chocolate Waffles",items:[
+ ["Cookies & Cream",129,"waffle"],["Cotton Candy",129,"waffle"],["Coffee",129,"waffle"],["Milk Choco",119,"waffle"],["Dark Choco",119,"waffle"],["Belgian Milk",119,"waffle"],["Natella",169,"waffle"],["Lotus Biscoff",169,"waffle"],["Double Choco",139,"waffle"],["Triple Choco",169,"waffle"]]},
+ {id:"hot-beverages",name:"Hot Beverages",items:[
+ ["Tea",12,"chocolate-shake"],["Black Tea",10,"chocolate-shake"],["Ginger Tea",15,"chocolate-shake"],["Lemon Tea",15,"fruit-juice"],["Coffee",20,"chocolate-shake"],["Black Coffee",15,"chocolate-shake"],["Boost",20,"chocolate-shake"],["Horlicks",20,"chocolate-shake"],["Badam",25,"falooda"]]},
+ {id:"burgers",name:"Burgers",items:[
+ ["Classic Veg Burger",80,"veg-burger"],["Spicy Veg Burger",90,"veg-burger"],["Smoky Panner Burger",119,"veg-burger"],["Chicken Zinger Burger",169,"chicken-burger","nonveg"],["Tardoor Chicken Burger",179,"chicken-burger","nonveg"],["Smoky Zinger Burger",179,"chicken-burger","nonveg"],["Spicy Chicken Burger",159,"chicken-burger","nonveg"],["Supreme Chicken Burger",199,"chicken-burger","nonveg"]]},
+ {id:"pizza",name:"Pizza",items:[
+ ["Veggie Pizza",199,"pizza"],["Corn & Panner Pizza",249,"pizza"],["Spicy Chicken Pizza",249,"pizza","nonveg"],["Smoky Chicken Pizza",259,"pizza","nonveg"]]},
+ {id:"quick-snacks",name:"Quick Snacker",items:[
+ ["Bread Omlette",40,"sandwich","nonveg"],["Fresh Fries",70,"sandwich"],["Peri Peri Fries",80,"sandwich"],["Chicken Cheese Momo",80,"chicken-burger","nonveg"],["Mix Veg Momo",80,"sandwich"]]},
+ {id:"rolls",name:"Rolls / Wraps",items:[
+ ["Creamy Veg & Corn Roll",90,"sandwich"],["Smokey Paneer Roll",90,"sandwich"],["Peri Peri Chicken Roll",90,"chicken-burger","nonveg"],["Tandoori Chicken Roll",90,"chicken-burger","nonveg"],["Spicy Garlic Paneer",90,"sandwich"]]},
+ {id:"fried-chicken",name:"Fried Chicken",items:[
+ ["Hot n Crusty (2 pcs)",299,"chicken-burger","nonveg"],["Hot n Crusty (4 pcs)",590,"chicken-burger","nonveg"],["Hot n Crusty (8 pcs)",999,"chicken-burger","nonveg"],["Boneless Strips (4 pcs)",250,"chicken-burger","nonveg"],["Boneless Strips (6 pcs)",369,"chicken-burger","nonveg"],["Boneless Strips (8 pcs)",499,"chicken-burger","nonveg"],["Chicken Wings (4 pcs)",169,"chicken-burger","nonveg"],["Chicken Wings (6 pcs)",399,"chicken-burger","nonveg"],["Chicken Wings (8 pcs)",399,"chicken-burger","nonveg"],["Lolly Pop (2 pcs)",null,"chicken-burger","nonveg"],["Lolly Pop (4 pcs)",null,"chicken-burger","nonveg"],["Lolly Pop (5 pcs)",null,"chicken-burger","nonveg"]]}
+];
+const categoryImages={"Ice Cream Shakes":"chocolate-shake","Pro Special Shakes":"chocolate-shake","Popular Drinks":"falooda","Kereda Farou Avil Milk":"falooda","Fruit Juice":"fruit-juice","Fruits Milk Shake":"strawberry-shake","Lime Items":"fruit-juice","Mojito":"fruit-juice","Sandwiches":"sandwich","Falooda":"falooda","Waffle Ice Cream Sandwich":"waffle","Chocolate Waffles":"waffle","Hot Beverages":"chocolate-shake","Burgers":"veg-burger","Pizza":"pizza","Quick Snacker":"sandwich","Rolls / Wraps":"sandwich","Fried Chicken":"chicken-burger"};
+const cart={};
+const money=n=>n==null?"Ask staff":"₹"+n;
+function allProducts(){return menu.flatMap(g=>g.items.map((it,i)=>({id:g.id+"-"+i,name:it[0],price:it[1],img:it[2],type:it[3]||"veg",group:g.name,offer:g.offer})))}
+const products=allProducts();
+function renderCategories(){
+ const el=document.getElementById("categories");
+ const cards=menu.map(g=>`<button class="cat" data-go="${g.id}"><span class="cat-photo"><img src="assets/${categoryImages[g.name]||"sandwich"}.jpg" alt=""></span><span>${g.name}</span></button>`).join("");
+ el.innerHTML=`<div class="category-track"><div class="category-set">${cards}</div><div class="category-set" aria-hidden="true">${cards.replaceAll('class="cat"','class="cat" tabindex="-1"')}</div></div>`;
+ el.querySelectorAll(".cat").forEach(b=>b.onclick=()=>jump(b.dataset.go));
+}
+function renderSide(){
+ const el=document.getElementById("side-nav");
+ const makeButtons=(copy=false)=>menu.map(g=>`<button data-go="${g.id}" ${copy?'tabindex="-1" aria-hidden="true"':''}>${g.name}</button>`).join("");
+ el.innerHTML=`<div class="nav-track">${makeButtons()}${makeButtons(true)}</div>`;
+ el.querySelectorAll("button:not([aria-hidden])").forEach(b=>b.onclick=()=>jump(b.dataset.go));
+}
+function jump(id){document.getElementById(id)?.scrollIntoView({behavior:"smooth",block:"start"});setActive(id)}
+function setActive(id){document.querySelectorAll("[data-go]").forEach(b=>b.classList.toggle("active",b.dataset.go===id))}
+function productCard(p){
+ const qty=cart[p.id]||0;
+ return `<article class="product"><div class="product-img"><img loading="lazy" src="assets/${p.img}.jpg" alt="${p.name}"><span class="veg-dot ${p.type==="nonveg"?"nonveg":""}" title="${p.type}"></span></div><div class="product-info"><h4>${p.name}</h4><p class="desc">${p.offer||p.group}</p><div class="product-foot"><span class="price">${money(p.price)}</span>${qty?`<span class="qty"><button onclick="changeQty('${p.id}',-1)">−</button><span>${qty}</span><button onclick="changeQty('${p.id}',1)">+</button></span>`:`<button class="add" onclick="changeQty('${p.id}',1)">ADD +</button>`}</div></div></article>`;
+}
+function renderMenu(query=""){
+ const el=document.getElementById("menu-content");let count=0;
+ const q=query.trim().toLowerCase();
+ el.innerHTML=menu.map(g=>{
+  const items=g.items.map((it,i)=>products.find(p=>p.id===g.id+"-"+i)).filter(p=>!q||p.name.toLowerCase().includes(q)||p.group.toLowerCase().includes(q));
+  if(!items.length)return "";
+  count+=items.length;
+  return `<section class="group" id="${g.id}"><h3>${g.name}${g.offer?` <small>· ${g.offer}</small>`:""}</h3><div class="products">${items.map(productCard).join("")}</div></section>`;
+ }).join("")||`<div class="empty">No menu items found. Try another search.</div>`;
+ document.getElementById("result-count").textContent=count+" items";
+}
+function changeQty(id,delta){cart[id]=Math.max(0,(cart[id]||0)+delta);if(!cart[id])delete cart[id];renderMenu(document.getElementById("search").value);updateCart();if(delta>0)showToast("Added to your order")}
+function updateCart(){
+ const entries=products.filter(p=>cart[p.id]);const count=entries.reduce((s,p)=>s+cart[p.id],0);const total=entries.reduce((s,p)=>s+(p.price||0)*cart[p.id],0);
+ document.getElementById("cartbar").classList.toggle("show",count>0);document.getElementById("cart-count").textContent=count+" item"+(count===1?"":"s");document.getElementById("cart-sum").textContent="₹"+total;
+ document.getElementById("cart-lines").innerHTML=entries.length?entries.map(p=>`<div class="cart-line"><div><strong>${p.name}</strong><small>${cart[p.id]} × ${money(p.price)}</small></div><strong>${p.price==null?"Ask staff":"₹"+p.price*cart[p.id]}</strong></div>`).join(""):`<div class="empty">Your cart is empty.</div>`;
+ document.getElementById("drawer-total").textContent="₹"+total;
+}
+function openCart(){document.getElementById("cart-panel").classList.add("open");updateCart()}
+function closeCart(){document.getElementById("cart-panel").classList.remove("open")}
+function checkout(){showToast("Demo only — connect WhatsApp / POS to accept orders.");}
+let toastTimer;function showToast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),1800)}
+function renderCombos(){
+ const combos=[
+  {title:"The Veg Burger Break",desc:"Classic Veg Burger + Fresh Fries + Lime Soda",price:80+70+30,img:"veg-burger",items:["burgers-0","quick-snacks-1","lime-4"]},
+  {title:"The Chicken Munch",desc:"Chicken Zinger Burger + Peri Peri Fries + Lemon Tea",price:169+80+15,img:"chicken-burger",items:["burgers-3","quick-snacks-2","hot-beverages-3"]},
+  {title:"Sweet Meet-up",desc:"Chocolate Waffle + Cold Coffee",price:129+70,img:"waffle",items:["chocolate-waffles-0","popular-drinks-3"]}
+ ];
+ document.getElementById("combo-row").innerHTML=combos.map((c,i)=>`<article class="combo"><img src="assets/${c.img}.jpg" alt="${c.title}"><div><h3>${c.title}</h3><p>${c.desc}</p><strong>₹${c.price}</strong> <button class="text-link" onclick="addCombo(${i})">Add combo +</button></div></article>`).join("");
+ window.comboData=combos;
+}
+function addCombo(i){window.comboData[i].items.forEach(id=>{cart[id]=(cart[id]||0)+1});renderMenu(document.getElementById("search").value);updateCart();showToast("Combo added to your order")}
+document.getElementById("search").addEventListener("input",e=>renderMenu(e.target.value));
+renderCategories();renderSide();renderCombos();renderMenu();updateCart();
+</script>
+</body></html>
